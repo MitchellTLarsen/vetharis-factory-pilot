@@ -1,2 +1,3 @@
 def greet(name):
-    return f"Hello, {name}!"
+    formatted_name = f"{name}"
+    return f"Hello, {formatted_name.strip()}!"
