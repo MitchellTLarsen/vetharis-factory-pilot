@@ -4,12 +4,12 @@ def slugify(text: str) -> str:
 
     parts: list[str] = []
     need_sep = False
-    for ch in text.lower():
-        if "a" <= ch <= "z" or "0" <= ch <= "9":
+    for ch in text:
+        if "A" <= ch <= "Z" or "a" <= ch <= "z" or "0" <= ch <= "9":
             if need_sep:
                 parts.append("-")
                 need_sep = False
-            parts.append(ch)
+            parts.append(ch.lower())
         else:
             need_sep = len(parts) > 0
 

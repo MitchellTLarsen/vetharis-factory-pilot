@@ -43,6 +43,14 @@ class SlugifyTests(unittest.TestCase):
         self.assertEqual(slugify("!!!"), "")
         self.assertEqual(slugify("éèê"), "")
 
+    def test_non_ascii_that_lowercases_to_ascii_are_separators(self):
+        self.assertEqual(slugify("\u212a"), "")
+        self.assertEqual(slugify("a\u0130b"), "a-b")
+        self.assertEqual(slugify("x\u212ay"), "x-y")
+        self.assertEqual(slugify("\u0130"), "")
+        self.assertEqual(slugify("Hello"), "hello")
+        self.assertEqual(slugify("\u212a\u212a"), "")
+
     def test_non_str_raises_type_error(self):
         with self.assertRaises(TypeError):
             slugify(123)
